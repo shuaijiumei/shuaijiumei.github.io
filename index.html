@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skill Coverage</title>
+    <meta
+      name="description"
+      content="Project website for Skill Coverage, an adequacy metric for testing agent skills."
+    />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="scanline" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Skill Coverage home">
+        <span class="brand-mark"></span>
+        <span>Skill Coverage</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#leaderboard">Coverage Table</a>
+        <a href="#visuals">Visuals</a>
+        <a href="#project">Project</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Agent skill testing</p>
+          <h1 id="hero-title">Skill Coverage</h1>
+          <p class="subtitle">
+            A test adequacy metric for agent skills that asks which documented
+            skill behaviors were actually exercised by observable trajectories.
+          </p>
+          <div class="hero-actions" aria-label="Project links">
+            <a class="button primary" href="#leaderboard">View coverage table</a>
+            <a class="button secondary" href="#visuals">Explore visuals</a>
+          </div>
+        </div>
+
+        <div class="signal-panel" aria-label="Headline coverage metrics">
+          <div class="orbital" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <dl class="metric-grid">
+            <div>
+              <dt>Benchmark scope</dt>
+              <dd>78 tasks</dd>
+            </div>
+            <div>
+              <dt>Skills measured</dt>
+              <dd>162 skills</dd>
+            </div>
+            <div>
+              <dt>Coverage range</dt>
+              <dd>39.90-43.98%</dd>
+            </div>
+            <div>
+              <dt>Judge agreement</dt>
+              <dd>93.71%</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="leaderboard" class="section" aria-labelledby="leaderboard-title">
+        <div class="section-heading">
+          <p class="eyebrow">Coverage leaderboard</p>
+          <h2 id="leaderboard-title">SkillsBench coverage table</h2>
+          <p>
+            Seven agent-model configurations, three traces per configuration,
+            binary SBC coverage, and task outcome conditioned coverage.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>
+              Benchmark-scale binary skill behavior constraint coverage.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Agent-model</th>
+                <th scope="col">Avg coverage</th>
+                <th scope="col">Coverage range</th>
+                <th scope="col">Task success</th>
+                <th scope="col">90-100% skills</th>
+                <th scope="col">Success gap</th>
+              </tr>
+            </thead>
+            <tbody id="coverage-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="metric-notes" aria-label="Metric definitions">
+          <div>
+            <h3>Coverage range</h3>
+            <p>
+              The minimum-to-maximum binary SBC coverage observed across the
+              three traces for that agent-model configuration.
+            </p>
+          </div>
+          <div>
+            <h3>Task success</h3>
+            <p>
+              The average benchmark verifier pass rate across the same three
+              task executions per source task.
+            </p>
+          </div>
+          <div>
+            <h3>90-100% skills</h3>
+            <p>
+              The number of skills whose per-skill coverage falls in the
+              highest coverage bucket, out of 162 measured skills.
+            </p>
+          </div>
+          <div>
+            <h3>Success gap</h3>
+            <p>
+              The coverage difference between successful and unsuccessful task
+              executions, reported in percentage points.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="visuals" class="section visuals" aria-labelledby="visuals-title">
+        <div class="section-heading">
+          <p class="eyebrow">Evidence views</p>
+          <h2 id="visuals-title">Coverage, skill buckets, and task outcomes</h2>
+          <p>
+            These charts are rendered directly in the page from the same data as
+            the table, with no manuscript image assets.
+          </p>
+        </div>
+
+        <div class="viz-grid">
+          <section class="viz-card" aria-labelledby="bucket-chart-title">
+            <div class="viz-heading">
+              <h3 id="bucket-chart-title">Per-skill coverage buckets</h3>
+              <span>162 skills</span>
+            </div>
+            <div class="bucket-legend" aria-label="Coverage bucket legend">
+              <span style="--bucket: #f0986e">0-30%</span>
+              <span style="--bucket: #ffe15b">30-60%</span>
+              <span style="--bucket: #a3befa">60-90%</span>
+              <span style="--bucket: #a3d576">90-100%</span>
+            </div>
+            <div id="bucket-chart" class="bucket-chart" aria-label="Per-skill coverage bucket chart"></div>
+          </section>
+
+          <section class="viz-card" aria-labelledby="outcome-chart-title">
+            <div class="viz-heading">
+              <h3 id="outcome-chart-title">Outcome-conditioned coverage</h3>
+              <span>successful vs unsuccessful</span>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-open"></i>Unsuccessful</span>
+              <span><i class="legend-filled"></i>Successful</span>
+            </div>
+            <div id="outcome-chart" class="outcome-chart" aria-label="Outcome-conditioned coverage chart"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="project" class="section project-strip" aria-labelledby="project-title">
+        <div>
+          <p class="eyebrow">Project</p>
+          <h2 id="project-title">Skill Coverage: A Test Adequacy Metric for Agent Skills</h2>
+          <p>
+            The site presents benchmark-scale coverage signals as an interactive
+            data surface for comparing skill testing adequacy across agent-model
+            configurations.
+          </p>
+        </div>
+        <a class="button primary" href="main.pdf">Read the paper</a>
+      </section>
+    </main>
+
+    <footer>
+      <span>Skill Coverage</span>
+      <span>Project website for agent skill coverage analysis.</span>
+    </footer>
+
+    <script src="site.js"></script>
+  </body>
+</html>
